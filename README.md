@@ -23,8 +23,6 @@ using Project Loom’s lightweight concurrency model
 
 ## 🛠️ Advanced Java Implementation (JDK 21/25)
 
-This project serves as a showcase of my deep understanding of the evolving Java ecosystem:
-
 ### 1. Structured Concurrency
 
 Instead of traditional `ExecutorService` , I used `StructuredTaskScope` from Project Loom. 
