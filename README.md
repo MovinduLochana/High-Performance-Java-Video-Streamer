@@ -1,5 +1,7 @@
 # High-Performance Java Video Streamer
 
+<img src="./pic.png" width="500" />
+
 A lightweight, high-performance HTTP video streaming server built using **Modern Java (JDK 25)**. This project utilizes **Structured Concurrency** for thread management and **Zero-Copy memory mapping** for efficient data transfer.
 
 ## 🚀 Features
