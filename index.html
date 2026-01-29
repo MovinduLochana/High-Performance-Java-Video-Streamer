@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+
+    <style>
+        button.control {
+
+            font-size: large;
+            font-weight: bolder;
+
+            width: 100px;
+            height: 100px;
+
+            border-radius: 50%;
+            border: none;
+
+            cursor: pointer;
+        }
+
+        #play {
+            background-color: springgreen;
+        }
+
+        #pause {
+            background-color: orangered;
+        }
+
+        #skip {
+            background-color: deepskyblue;
+        }
+
+        button.form {
+            font-size: medium;
+            font-weight: bolder;
+
+            width: 200px;
+            height: 40px;
+
+            border-radius: 20px;
+            border: none;
+
+            cursor: pointer;
+        }
+        input {
+
+            font-size: medium;
+
+            padding-left: 10px;
+
+            border-radius: 30px;
+
+            width: 400px;
+            height: 40px;
+
+
+        }
+
+        label {
+            font-size: medium;
+            font-weight: bolder;
+        }
+
+        header h1 {
+            color: #333333;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 3em;
+            text-align: center;
+            padding-bottom: 10px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<header style="display: flex; flex-direction: column; align-items: center;">
+    <h1>High Performance Java Video Player</h1>
+</header>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 50px; margin-top: 50px;">
+
+    <video width="1000" controls autoplay>
+        <source src="http://localhost:8080/sample.mp4" type="video/mp4">
+    </video>
+
+    <div>
+        <label for="videoName">Video name : </label>
+        <input type="text" id="videoName" placeholder="type video name here (without extension)"/>
+
+        <button class="form" type="button" onclick="handleChangeVideo(document.getElementById('videoName').value)">Change Video</button>
+    </div>
+
+    <div>
+        <button class="control" id="play" onclick="handlePlay()">|></button>
+        <button class="control" id="pause" onclick="handlePause()">Pause</button>
+        <button class="control" id="skip" onclick="handleSkip()">Skip</button>
+    </div>
+
+</div>
+
+
+<script>
+    const video = document.querySelector('video');
+
+    const handlePlay = () => video.play();
+
+    const handlePause = () => video.pause();
+
+    const handleSkip = () => video.currentTime += 60 * 10 // Skip 10 minutes;
+
+    const handleChangeVideo = (name) => video.src = "http://localhost:8080/" + name + ".mp4";
+
+</script>
+
+</body>
+</html>
