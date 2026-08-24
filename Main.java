@@ -1,6 +1,5 @@
 void main() {
     var path = Config.get("path");
-    IO.println(path);
     var port = Integer.parseInt(Config.get("port"));
 
     if (!Files.exists(Path.of(path))) {
@@ -8,20 +7,23 @@ void main() {
         return;
     }
 
-    try (var server = ServerSocketChannel.open()) {
+    try (
+            var server = ServerSocketChannel.open();
+            var scope = StructuredTaskScope.open()
+    ) {
         server.bind(new InetSocketAddress(port));
         IO.println("Server started on port " + port);
 
-        try (var scope = StructuredTaskScope.open()) {
-            for (;;) {
-                var client = server.accept();
-                scope.fork(() -> handleClient(client));
-            }
+        for (;;) {
+            var client = server.accept();
+            scope.fork(() -> handleClient(client));
         }
 
     } catch (IOException e) {
         IO.println(e.getMessage());
     }
+
+    
 }
 
 private static void handleClient(SocketChannel client) {

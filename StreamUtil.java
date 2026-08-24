@@ -8,7 +8,7 @@ import java.nio.file.StandardOpenOption;
 public class StreamUtil {
 
     public static void streamRange(Path file, long offset, long len, SocketChannel channel) {
-        try (var fc = FileChannel.open(file, StandardOpenOption.READ)) {
+        try(var fc = FileChannel.open(file, StandardOpenOption.READ)) {
             var segment = fc.map(FileChannel.MapMode.READ_ONLY, offset, len);
 
             while (segment.hasRemaining()) {
@@ -45,10 +45,20 @@ public class StreamUtil {
 
     public static void sendError(SocketChannel ch, int code, String msg) {
         String body = code + " " + msg;
-        String resp = "HTTP/1.1 " + body + "\r\n" +
+        String resp =
+                "HTTP/1.1 " + body + "\r\n" +
                 "Content-Type: text/plain\r\n" +
                 "Content-Length: " + body.length() + "\r\n" +
                 "\r\n" + body;
+
+        String res =
+                """
+                HTTP/1.1 %d %s\r
+                Content-Type: text/plain\r
+                Content-Length: %d\r
+                \r
+                %s
+                """.formatted(code, msg, body.length(), body);
         try {
             ch.write(ByteBuffer.wrap(resp.getBytes()));
         } catch (IOException e) {
